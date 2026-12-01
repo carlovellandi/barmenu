@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write            # lets a finishing run start its own replacement
 
 concurrency:
   group: update-board
@@ -48,3 +49,12 @@ jobs:
             echo "::endgroup::"
             sleep "$LOOP_SECONDS"
           done
+
+      # GitHub's hourly cron was leaving gaps of several hours between loops,
+      # with the board stale in between. When a loop finishes normally it now
+      # starts the next one itself; cron stays as the safety net. A run that
+      # was cancelled or failed never reaches this step, so runs can't pile up.
+      - name: Hand over to the next loop
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update.yml --ref main --repo "$GITHUB_REPOSITORY"

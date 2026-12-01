@@ -1116,6 +1116,13 @@ INGREDIENT_HINTS = [
     (r"\blemons?\b|lemon juice",          ["lemon"]),
     (r"\bmint\b",                         ["mint"]),
     (r"simple syrup|sugar|demerara",      ["sugar"]),
+    (r"\bhoney\b|maple syrup",            ["honey", "sugar"]),
+    (r"egg ?nog",                         ["eggnog"]),
+    (r"apple cider|\bcider\b(?! vinegar)", ["cider"]),
+    (r"hot chocolate|hot cocoa|\bcocoa\b|swiss miss", ["cocoa"]),
+    (r"\bcoffee\b|espresso|cold brew",    ["coffee"]),
+    (r"peppermint schnapps|rumple",       ["peppermint"]),
+    (r"cinnamon",                         ["cinnamon"]),
     (r"bitters",                          ["bitters"]),
     (r"grenadine",                        ["grenadine"]),
     (r"\bolives?\b",                      ["olive"]),
@@ -1197,6 +1204,28 @@ COCKTAIL_BOOK = [
     ("Roy Rogers",       [["coke"], ["grenadine"]],                               "no booze: Coke and grenadine"),
 ]
 
+# Cold-weather drinks. Offered under their own "Winter Warmers" band, and only
+# while WINTER_WINDOW is open, so the menu goes back to normal by itself.
+WINTER_WINDOW = ("2026-12-01 00:00", "2027-01-02 04:00")
+WINTER_BOOK = [
+    ("Hot Toddy",            [["whiskey", "bourbon", "brandy", "rum"], ["lemon"], ["honey", "sugar"]], "whiskey, lemon, honey, hot water"),
+    ("Spiked Cider",         [["cider"], ["rum", "bourbon", "whiskey", "brandy"]],                   "warm cider and something brown"),
+    ("Spiked Eggnog",        [["eggnog"], ["bourbon", "rum", "brandy", "whiskey"]],                  "eggnog, bourbon or rum, nutmeg if we have it"),
+    ("Boozy Hot Chocolate",  [["cocoa"], ["rum", "whiskey", "peppermint", "cream_liqueur", "kahlua"]], "hot chocolate with a shot in it"),
+    ("Irish Coffee",         [["coffee"], ["irish_whiskey", "whiskey", "bourbon"], ["sugar"]],       "coffee, whiskey, sugar"),
+    ("Poinsettia",           [["prosecco"], ["cranberry"]],                                          "prosecco and cranberry"),
+    ("Yule Mule",            [["vodka"], ["ginger_beer"], ["cranberry"]],                            "vodka, ginger beer, cranberry"),
+]
+
+
+def winter_open(now=None):
+    now = now or datetime.now(TZ)
+    fmt = "%Y-%m-%d %H:%M"
+    a = datetime.strptime(WINTER_WINDOW[0], fmt).replace(tzinfo=TZ)
+    b = datetime.strptime(WINTER_WINDOW[1], fmt).replace(tzinfo=TZ)
+    return a <= now < b
+
+
 MIXER_CATS = ("mixer", "mixers", "pantry", "supplies", "ingredient", "ingredients")
 COCKTAIL_CATS = ("cocktail", "cocktails", "house cocktails", "drinks to make")
 # A pre-made can lists its contents on the label; that is not loose stock.
@@ -1224,6 +1253,18 @@ def makeable_cocktails(items, extra_tags):
         for t in tags_for(" ".join([it.get("name", ""), it.get("note", ""), it.get("cat", "")])):
             have.add(t)
     made, near = [], []
+    winter = []
+    if winter_open():
+        wnear = []
+        for name, need, note in WINTER_BOOK:
+            missing = [grp for grp in need if not any(t in have for t in grp)]
+            if not missing:
+                winter.append({"name": name, "cat": "Winter Warmers", "price": "", "note": note})
+            elif len(missing) == 1:
+                wnear.append((name, missing[0][0]))
+        print("  winter warmers: %s" % (", ".join(w["name"] for w in winter) or "(none yet)"))
+        if wnear:
+            print("  winter, one ingredient away: %s" % "; ".join("%s (needs %s)" % n for n in wnear))
     for name, need, note in COCKTAIL_BOOK:
         missing = [grp for grp in need if not any(t in have for t in grp)]
         if not missing:
@@ -1257,7 +1298,7 @@ def makeable_cocktails(items, extra_tags):
             break
     if len(picked) < len(made):
         print("  showing %d of %d (rotating by base spirit)" % (len(picked), len(made)))
-    return [{"name": m["name"], "cat": "Cocktails", "price": "", "note": m["note"]} for m in picked]
+    return winter + [{"name": m["name"], "cat": "Cocktails", "price": "", "note": m["note"]} for m in picked]
 
 
 def fetch_drinks(prev):

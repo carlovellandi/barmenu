@@ -295,11 +295,104 @@
   #tally span { display: inline-block; width: 3px; height: 12px; background: #4A3E33; margin: 0 3px;
                 -webkit-transform: rotate(8deg); transform: rotate(8deg); }
   #tally span.on { background: #E0B33B; }
+
+  /* ===== HOLIDAY SEASON: a dated winter skin =========================
+     Applies only while <body> carries class "holiday" (see HOLIDAY in the
+     script). Decor is plain boxes and gradients so the old TV can draw it. */
+  #xmas { display: none; }
+  body.holiday #xmas { display: block; }
+
+  /* a swag of lights across the top */
+  #lights { position: absolute; left: 40px; top: 7px; width: 1200px; height: 30px; }
+  #lights .sw { position: absolute; top: 0; width: 100px; height: 10px; border-bottom: 2px solid #3A5C47;
+                border-radius: 0 0 50px 50px / 0 0 10px 10px; }
+  #lights .bl { position: absolute; width: 10px; height: 12px; border-top: 3px solid #2B2B2B;
+                border-radius: 4px 4px 6px 6px; }
+  #lights .c0 { background: #E2483F; box-shadow: 0 2px 8px 1px #E2483F; }
+  #lights .c1 { background: #F4C95A; box-shadow: 0 2px 8px 1px #F4C95A; }
+  #lights .c2 { background: #58B873; box-shadow: 0 2px 8px 1px #58B873; }
+  #lights .c3 { background: #FFF2D0; box-shadow: 0 2px 8px 1px #FFF2D0; }
+  #lights .c4 { background: #5FA2E8; box-shadow: 0 2px 8px 1px #5FA2E8; }
+  #lights .b { opacity: .55; }
+  #lights.tw .b { opacity: 1; }
+  #lights.tw .a { opacity: .55; }
+
+  /* pine garland with berries, laid over the second header rule */
+  #garland { position: absolute; left: 34px; top: 145px; width: 1212px; height: 11px;
+             background-image: -webkit-radial-gradient(5px 5px, circle, #D2443A 3px, rgba(0,0,0,0) 4px),
+                               -webkit-radial-gradient(5px 5px, circle, #3F8F59 4px, rgba(0,0,0,0) 5px),
+                               -webkit-radial-gradient(5px 5px, circle, #235C3C 5px, rgba(0,0,0,0) 6px);
+             background-image: radial-gradient(circle at 5px 5px, #D2443A 3px, rgba(0,0,0,0) 4px),
+                               radial-gradient(circle at 5px 5px, #3F8F59 4px, rgba(0,0,0,0) 5px),
+                               radial-gradient(circle at 5px 5px, #235C3C 5px, rgba(0,0,0,0) 6px);
+             background-size: 101px 11px, 14px 11px, 14px 11px;
+             background-position: 31px 0, 7px 0, 0 0;
+             background-repeat: repeat-x; }
+
+  /* snow settled on the clock */
+  #snowcap { position: absolute; left: 985px; top: 32px; width: 266px; height: 11px; background: #F3EFE4;
+             border-radius: 7px 7px 5px 5px; }
+  #snowcap i { position: absolute; top: 7px; height: 9px; background: #F3EFE4; border-radius: 0 0 12px 12px; }
+  #snowcap .d1 { left: 22px; width: 26px; }
+  #snowcap .d2 { left: 118px; width: 18px; height: 7px; }
+  #snowcap .d3 { left: 204px; width: 30px; height: 10px; }
+
+  /* a quiet snowfall behind everything */
+  body.holiday #frame {
+    background-image: -webkit-radial-gradient(40px 30px, circle, rgba(255,255,255,.30) 1.5px, rgba(0,0,0,0) 2.5px),
+                      -webkit-radial-gradient(190px 110px, circle, rgba(255,255,255,.22) 2px, rgba(0,0,0,0) 3px),
+                      -webkit-radial-gradient(300px 60px, circle, rgba(255,255,255,.26) 1.5px, rgba(0,0,0,0) 2.5px),
+                      -webkit-radial-gradient(110px 200px, circle, rgba(255,255,255,.20) 2px, rgba(0,0,0,0) 3px),
+                      -webkit-radial-gradient(260px 230px, circle, rgba(255,255,255,.26) 1.5px, rgba(0,0,0,0) 2.5px);
+    background-image: radial-gradient(circle at 40px 30px, rgba(255,255,255,.30) 1.5px, rgba(0,0,0,0) 2.5px),
+                      radial-gradient(circle at 190px 110px, rgba(255,255,255,.22) 2px, rgba(0,0,0,0) 3px),
+                      radial-gradient(circle at 300px 60px, rgba(255,255,255,.26) 1.5px, rgba(0,0,0,0) 2.5px),
+                      radial-gradient(circle at 110px 200px, rgba(255,255,255,.20) 2px, rgba(0,0,0,0) 3px),
+                      radial-gradient(circle at 260px 230px, rgba(255,255,255,.26) 1.5px, rgba(0,0,0,0) 2.5px);
+    background-size: 340px 270px; }
+
+  /* evergreen recolor (generated from the base rules above) */
+  body.holiday #frame { border-color: #3F6650; }
+  body.holiday #clock { color: #F4C95A; }
+  body.holiday #tally span.on { background: #F4C95A; }
+  body.holiday { background: #0F1A15; }
+  body.holiday #frame { border: 4px double #5E7A68; }
+  body.holiday #clockbox { background: #08100C; border: 3px solid #35523F; }
+  body.holiday #date { color: #8FA89A; }
+  body.holiday table.sb td { background: #17261E; border-top: 1px solid #29402F; border-bottom: 1px solid #08100C; }
+  body.holiday td.team .rc { color: #8FA89A; }
+  body.holiday td.num { background: #08100C; border: 1px solid #29402F; }
+  body.holiday td.pre td.num, body.holiday tr.pre td.num { color: #35523F; }
+  body.holiday td.mid { color: #8FA89A; }
+  body.holiday td.stat .tv { color: #8FA89A; }
+  body.holiday .band.y { color: #0F1A15; }
+  body.holiday .band.n { background: #35523F; }
+  body.holiday tr.item td.dots span { border-bottom: 3px dotted #35523F; }
+  body.holiday tr.item .nt { color: #8FA89A; }
+  body.holiday table.up td { border-bottom: 2px dotted #29402F; }
+  body.holiday td.mu .v { color: #8FA89A; }
+  body.holiday td.ch { color: #8FA89A; }
+  body.holiday table.hv td { border-bottom: 2px dotted #29402F; }
+  body.holiday td.hop .v { color: #8FA89A; }
+  body.holiday .story { border-bottom: 2px dotted #29402F; }
+  body.holiday .story .by { color: #5E7A68; }
+  body.holiday .feat .fby { color: #8FA89A; }
+  body.holiday .feat .more { color: #5E7A68; }
+  body.holiday table.poll td { border-bottom: 1px dotted #1E3026; }
+  body.holiday table.poll td.pr2 { color: #8FA89A; }
+  body.holiday table.poll td.pm { color: #5E7A68; }
+  body.holiday table.st td.sn { color: #5E7A68; }
+  body.holiday table.st td.sx { color: #8FA89A; }
 </style>
 </head>
 <body>
 <div id="stage">
   <div id="frame"><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div></div>
+  <div id="xmas">
+    <div id="lights"></div>
+    <div id="garland"></div>
+    <div id="snowcap"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
+  </div>
   <div id="top">
     <div id="barname">Beren's Nine</div>
     <div id="tag">Cold beer &middot; live sports &middot; no refunds on bad calls</div>
@@ -694,6 +787,76 @@ window.onerror = function (msg, url, line) {
     return s;
   }
 
+
+  // =====================================================================
+  //  HOLIDAY SEASON: winter skin, lights and seasonal footer copy.
+  //  On from HOLIDAY.from until HOLIDAY.until, then the ordinary board
+  //  returns by itself. Set on:false to take it down early.
+  // =====================================================================
+  var HOLIDAY = {
+    on: true,
+    from:  new Date(2026, 11, 1, 0, 0, 0).getTime(),    // Dec 1
+    until: new Date(2027, 0, 2, 4, 0, 0).getTime(),     // Jan 2, 4 AM
+    tag: "Warm lights &middot; cold beer &middot; live sports"
+  };
+  function holidayOn() {
+    if (!HOLIDAY.on) return false;
+    var now = new Date().getTime();
+    return now >= HOLIDAY.from && now < HOLIDAY.until;
+  }
+  function daysToChristmas() {
+    var d = new Date(), y = d.getFullYear();
+    var today = new Date(y, d.getMonth(), d.getDate()).getTime();
+    return Math.round((new Date(y, 11, 25).getTime() - today) / 86400000);
+  }
+  function holidayNotices() {
+    var n = daysToChristmas(), d = new Date(), list = [];
+    if (d.getMonth() === 11 && n > 1) list.push(n + " days to Christmas");
+    else if (n === 1) list.push("Christmas Eve. Last call is negotiable.");
+    else if (n === 0) list.push("Merry Christmas from Beren's Nine");
+    else if (d.getMonth() === 11 && d.getDate() === 31) list.push("New Year's Eve. Countdown at midnight.");
+    else if (d.getMonth() === 0) list.push("Happy New Year from Beren's Nine");
+    else list.push("Happy holidays from Beren's Nine");
+    return list.concat([
+      "Tip your bartender. 'Tis the season.",
+      "Please don't lean on the tree",
+      "Ugly sweaters drink at the regular price",
+      "If you take the last one, you're on the fridge run. In the cold.",
+      "Mistletoe is not house policy",
+      "Leave cookies for the bartender"
+    ]);
+  }
+  var HOLIDAY_SPONSORS = [
+    "Lights courtesy of the tree in the corner",
+    "Scores delivered by reindeer. Expect delays.",
+    "Official beverage of December: whatever's in the fridge",
+    "The garland is decorative, not load-bearing"
+  ];
+  // Twelve swags of wire, three bulbs each. Built once, the first time it's needed.
+  function buildLights() {
+    var el = $("lights");
+    if (!el || el.firstChild) return;
+    var h = "", n = 0, frac = [0.2, 0.5, 0.8];
+    for (var sIdx = 0; sIdx < 12; sIdx++) {
+      var x0 = sIdx * 100;
+      h += '<div class="sw" style="left:' + x0 + 'px"></div>';
+      for (var k = 0; k < 3; k++) {
+        var f = frac[k], drop = Math.round(10 * Math.sqrt(1 - (2 * f - 1) * (2 * f - 1)));
+        h += '<div class="bl c' + (n % 5) + ' ' + (n % 2 ? 'a' : 'b') + '" style="left:' + Math.round(x0 + f * 100 - 5) +
+             'px;top:' + (drop + 1) + 'px"></div>';
+        n++;
+      }
+    }
+    el.innerHTML = h;
+  }
+  var twinkle = false;
+  setInterval(function () {
+    if (!holidayOn()) return;
+    twinkle = !twinkle;
+    var el = $("lights");
+    if (el) el.className = twinkle ? "tw" : "";
+  }, 2000);
+
   // Header strip, countdown and footer copy for the edition.
   var TAG_NORMAL = null, lastSkin = "?";
   function applySkin() {
@@ -704,10 +867,13 @@ window.onerror = function (msg, url, line) {
     else if (ph === "live") text = "The Game is on &middot; ESPNU &middot; Beat Yale";
     else if (ph === "won")  text = "Harvard " + esc(h.score) + ", Yale " + esc(y.score) + " &middot; The Game stays in Boston";
     else                    text = TAG_NORMAL;
-    var key = ph + "|" + text;
+    var hol = !ph && holidayOn();
+    if (hol) text = HOLIDAY.tag;
+    var key = ph + "|" + hol + "|" + text;
     if (key === lastSkin) return;
     lastSkin = key;
-    document.body.className = ph ? "game " + ph : "";
+    document.body.className = ph ? "game " + ph : (hol ? "holiday" : "");
+    if (hol) buildLights();
     tag.innerHTML = text;
   }
   function gameDateLine() {
@@ -1078,7 +1244,7 @@ window.onerror = function (msg, url, line) {
     var c = cat.toLowerCase();
     if (c.indexOf("beer") >= 0 || c.indexOf("draft") >= 0 || c.indexOf("draught") >= 0) return "";
     if (c.indexOf("cocktail") >= 0 || c.indexOf("special") >= 0) return " y";
-    if (c.indexOf("wine") >= 0) return " g";
+    if (c.indexOf("wine") >= 0 || c.indexOf("winter") >= 0) return " g";
     return " n";
   }
 
@@ -1280,7 +1446,9 @@ window.onerror = function (msg, url, line) {
   function notices() {
     var ph = gamePhase();
     if (ph) return gameNotices(ph);
-    return (drinks.notices && drinks.notices.length) ? drinks.notices : DEFAULT_NOTICES;
+    var own = (drinks.notices && drinks.notices.length) ? drinks.notices : null;
+    if (holidayOn()) return own ? holidayNotices().concat(own) : holidayNotices();
+    return own || DEFAULT_NOTICES;
   }
 
   function next(step) {
@@ -1295,7 +1463,7 @@ window.onerror = function (msg, url, line) {
     var n = notices();
     $("notice").innerHTML = '<span class="stamp ' + (noticeIdx % 2 ? 'y' : '') + ' sm">' + esc(n[noticeIdx % n.length]) + '</span>';
     noticeIdx++;
-    var sp = gamePhase() ? GAME_SPONSORS : SPONSORS;
+    var sp = gamePhase() ? GAME_SPONSORS : (holidayOn() ? HOLIDAY_SPONSORS : SPONSORS);
     $("sponsor").innerHTML = esc(sp[idx % sp.length]) + (scores.updated ? '<span class="u">Scores as of ' + esc(fmtUpdated(scores.updated)) + '</span>' : '');
     if (!paused) timer = setTimeout(function () { next(1); }, dwellFor(screens[idx]) * 1000);
   }

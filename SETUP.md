@@ -140,6 +140,25 @@ College scoreboards normally only show ranked teams. `FAVORITE_TEAMS` in
 marked with a star. UC Irvine men's basketball (ESPN team id `300`) is in there;
 add ids to that list for any others.
 
+## Holiday season (Dec 1 2026 to Jan 2 2027)
+
+A winter skin over the ordinary board: evergreen colours, a swag of twinkling
+lights, a pine garland under the header, snow on the clock, and seasonal footer
+notices with a countdown to Christmas. Slides and rotation are unchanged.
+
+* **On:** Dec 1 until **Jan 2, 4:00 AM**, then the ordinary board returns on its
+  own. To take it down early set `on: false` in the `HOLIDAY` block in
+  `index.html`; to run it longer change `until` there.
+* **Winter Warmers:** while the window is open the cocktail engine also offers
+  cold-weather drinks under their own menu band. They appear when the sheet has
+  what they need (use Category = Mixer for the non-drinks):
+  honey + lemons -> Hot Toddy, apple cider -> Spiked Cider, eggnog -> Spiked
+  Eggnog, hot chocolate mix -> Boozy Hot Chocolate, coffee + sugar -> Irish
+  Coffee, cranberry juice -> Poinsettia, and with ginger beer too, Yule Mule.
+  The window is `WINTER_WINDOW` in `scripts/update_data.py`.
+* Sheet rows with Category = Notice still show; they are mixed in with the
+  holiday ones.
+
 ## The Game edition (Harvard-Yale, Nov 21 2026)
 
 A dated special edition. It turns itself on and off; nothing needs doing.
@@ -171,8 +190,9 @@ A dated special edition. It turns itself on and off; nothing needs doing.
 ## If scores stop updating
 
 * Actions tab → the **Update board data** run should be green and *in progress*.
-  It is meant to stay running for hours: each run refreshes every two minutes
-  and the hourly schedule only restarts it.
+  It is meant to stay running for hours: each run refreshes every two minutes,
+  and when it finishes it starts the next run itself. The hourly schedule is
+  only a safety net.
 * GitHub pauses scheduled jobs on repos with no human activity for 60 days. If
   it stops, go to Actions and press **Enable** / **Run workflow** once.
 * The "Scores as of" time only moves when something actually changed, so a
