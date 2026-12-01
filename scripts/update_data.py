@@ -1120,12 +1120,16 @@ INGREDIENT_HINTS = [
     (r"egg ?nog",                         ["eggnog"]),
     (r"apple cider|\bcider\b(?! vinegar)", ["cider"]),
     (r"hot chocolate|hot cocoa|\bcocoa\b|swiss miss", ["cocoa"]),
-    (r"\bcoffee\b|espresso|cold brew",    ["coffee"]),
+    (r"peppermint mocha",                 ["pmocha"]),
+    (r"pumpkin spice",                    ["pumpkin"]),
+    (r"espresso",                         ["espresso", "coffee"]),
+    (r"\bcoffee\b|cold brew",             ["coffee"]),
     (r"peppermint schnapps|rumple",       ["peppermint"]),
     (r"cinnamon",                         ["cinnamon"]),
     (r"bitters",                          ["bitters"]),
     (r"grenadine",                        ["grenadine"]),
     (r"\bolives?\b",                      ["olive"]),
+    (r"\bmilk\b",                         ["milk"]),
     (r"triple sec|cointreau|grand marnier|curacao|cura\u00e7ao", ["triple_sec"]),
     (r"campari",                          ["campari"]),
     (r"aperol",                           ["aperol"]),
@@ -1163,7 +1167,7 @@ COCKTAIL_BOOK = [
     ("Americano",        [["campari"], ["vermouth_sweet"], ["soda"]],             "Campari, vermouth, soda"),
     ("Aperol Spritz",    [["aperol"], ["prosecco"], ["soda"]],                    "Aperol, prosecco, splash of soda"),
     ("Campari Spritz",   [["campari"], ["prosecco"], ["soda"]],                   "Campari, prosecco, soda"),
-    ("Garibaldi",        [["campari"], ["oj"]],                                   "Campari, orange juice"),
+    ("Garibaldi",        [["campari"], ["oj"]],                                   "Campari, fresh-squeezed orange juice"),
     ("Martini",          [["gin", "vodka"], ["vermouth_dry"]],                    "gin or vodka, dry vermouth"),
     ("Manhattan",        [["whiskey", "bourbon", "rye"], ["vermouth_sweet"]],     "whiskey, sweet vermouth, bitters"),
     ("Old Fashioned",    [["bourbon", "whiskey", "rye"], ["sugar"], ["bitters"]], "whiskey, sugar, bitters"),
@@ -1178,8 +1182,8 @@ COCKTAIL_BOOK = [
     ("Vodka Tonic",      [["vodka"], ["tonic"]],                                  "vodka, tonic"),
     ("Vodka Soda",       [["vodka"], ["soda"]],                                   "vodka, soda, lime if we have it"),
     ("Vodka Cranberry",  [["vodka"], ["cranberry"]],                              "vodka, cranberry"),
-    ("Screwdriver",      [["vodka"], ["oj"]],                                     "vodka, orange juice"),
-    ("Greyhound",        [["vodka", "gin"], ["grapefruit"]],                      "vodka, grapefruit"),
+    ("Screwdriver",      [["vodka"], ["oj"]],                                     "vodka, fresh-squeezed orange juice"),
+    ("Greyhound",        [["vodka", "gin"], ["grapefruit"]],                      "vodka or gin, fresh-squeezed grapefruit"),
     ("Moscow Mule",      [["vodka"], ["ginger_beer"], ["lime"]],                  "vodka, ginger beer, lime"),
     ("Kamikaze",         [["vodka"], ["triple_sec"], ["lime"]],                   "vodka, triple sec, lime"),
     ("Cosmopolitan",     [["vodka"], ["triple_sec"], ["cranberry"], ["lime"]],    "vodka, triple sec, cranberry, lime"),
@@ -1198,7 +1202,8 @@ COCKTAIL_BOOK = [
     ("Sidecar",          [["brandy"], ["triple_sec"], ["lemon"]],                 "brandy, triple sec, lemon"),
     ("Amaretto Sour",    [["amaretto"], ["lemon", "sour"]],                       "amaretto, lemon"),
     ("White Russian",    [["vodka"], ["kahlua"], ["cream_liqueur"]],              "vodka, coffee liqueur, cream"),
-    ("Mimosa",           [["prosecco"], ["oj"]],                                  "prosecco, orange juice"),
+    ("Mimosa",           [["prosecco"], ["oj"]],                                  "prosecco, fresh-squeezed orange juice"),
+    ("Bourbon Milk Punch", [["bourbon", "whiskey", "brandy"], ["milk"], ["sugar"]],   "bourbon, milk, sugar, nutmeg if we have it"),
     ("Bellini",          [["prosecco"], ["peach"]],                               "prosecco, peach"),
     ("Shirley Temple",   [["sprite"], ["grenadine"]],                             "no booze: lemon-lime and grenadine"),
     ("Roy Rogers",       [["coke"], ["grenadine"]],                               "no booze: Coke and grenadine"),
@@ -1207,12 +1212,21 @@ COCKTAIL_BOOK = [
 # Cold-weather drinks. Offered under their own "Winter Warmers" band, and only
 # while WINTER_WINDOW is open, so the menu goes back to normal by itself.
 WINTER_WINDOW = ("2026-12-01 00:00", "2027-01-02 04:00")
+# Things on the counter for the season that nobody should have to type into the
+# sheet. Counted as stock while the window is open. Sheet rows work just as well.
+WINTER_PANTRY = ["Espresso", "Peppermint mocha pods", "Pumpkin spice pods"]
 WINTER_BOOK = [
+    ("Peppermint Mocha",     [["pmocha"]],                                                           "hot, straight from the pod machine"),
+    ("Pumpkin Spice Latte",  [["pumpkin"]],                                                          "hot, straight from the pod machine"),
+    ("Baileys Latte",        [["espresso", "coffee"], ["milk"], ["cream_liqueur"]],                  "espresso, steamed milk, a pour of Baileys"),
+    ("Spiked Peppermint Mocha", [["pmocha"], ["cream_liqueur", "peppermint"]],                       "peppermint mocha with Baileys in it"),
+    ("Pumpkin Spice & Rum",  [["pumpkin"], ["spiced_rum", "rum", "bourbon"]],                        "pumpkin spice with a shot of spiced rum"),
+    ("Espresso Martini",     [["vodka"], ["espresso", "coffee"], ["kahlua", "cream_liqueur"]],       "vodka, espresso, Baileys, shaken cold"),
+    ("Irish Coffee",         [["coffee"], ["irish_whiskey", "whiskey", "bourbon"], ["sugar", "cream_liqueur"]], "coffee, whiskey, Baileys on top"),
     ("Hot Toddy",            [["whiskey", "bourbon", "brandy", "rum"], ["lemon"], ["honey", "sugar"]], "whiskey, lemon, honey, hot water"),
     ("Spiked Cider",         [["cider"], ["rum", "bourbon", "whiskey", "brandy"]],                   "warm cider and something brown"),
     ("Spiked Eggnog",        [["eggnog"], ["bourbon", "rum", "brandy", "whiskey"]],                  "eggnog, bourbon or rum, nutmeg if we have it"),
     ("Boozy Hot Chocolate",  [["cocoa"], ["rum", "whiskey", "peppermint", "cream_liqueur", "kahlua"]], "hot chocolate with a shot in it"),
-    ("Irish Coffee",         [["coffee"], ["irish_whiskey", "whiskey", "bourbon"], ["sugar"]],       "coffee, whiskey, sugar"),
     ("Poinsettia",           [["prosecco"], ["cranberry"]],                                          "prosecco and cranberry"),
     ("Yule Mule",            [["vodka"], ["ginger_beer"], ["cranberry"]],                            "vodka, ginger beer, cranberry"),
 ]
@@ -1224,6 +1238,22 @@ def winter_open(now=None):
     a = datetime.strptime(WINTER_WINDOW[0], fmt).replace(tzinfo=TZ)
     b = datetime.strptime(WINTER_WINDOW[1], fmt).replace(tzinfo=TZ)
     return a <= now < b
+
+
+# Standing stock that never needs typing into the sheet: (name, category, note,
+# days it's available). Days are board days, 0 = Monday; None = every day.
+# Category "Mixer" counts toward cocktails but stays off the printed menu.
+HOUSE_PANTRY = [
+    ("Orange Juice",     "Fresh Squeezed", "squeezed here, every day", None),
+    ("Grapefruit Juice", "Fresh Squeezed", "squeezed here, weekends only", (5, 6)),
+    ("Milk",             "Mixer",          "", None),
+]
+
+
+def house_pantry(day=None):
+    wd = (day or board_today()).weekday()
+    return [{"name": n, "cat": c, "price": "", "note": t}
+            for n, c, t, days in HOUSE_PANTRY if days is None or wd in days]
 
 
 MIXER_CATS = ("mixer", "mixers", "pantry", "supplies", "ingredient", "ingredients")
@@ -1255,6 +1285,9 @@ def makeable_cocktails(items, extra_tags):
     made, near = [], []
     winter = []
     if winter_open():
+        for thing in WINTER_PANTRY:
+            for t in tags_for(thing):
+                have.add(t)
         wnear = []
         for name, need, note in WINTER_BOOK:
             missing = [grp for grp in need if not any(t in have for t in grp)]
@@ -1360,7 +1393,9 @@ def fetch_drinks(prev):
     # Split the sheet into: things we pour (menu), things we only mix with
     # (stock), and the hand-written cocktail rows the engine now replaces.
     menu, stock_only, hand_cocktails = [], [], []
-    for it in items:
+    on_sheet = set((it.get("name") or "").strip().lower() for it in items)
+    pantry = [p for p in house_pantry() if p["name"].lower() not in on_sheet]
+    for it in items + pantry:
         c = (it.get("cat") or "").strip().lower()
         if c in MIXER_CATS:
             stock_only.append(it)

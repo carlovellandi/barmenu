@@ -78,7 +78,7 @@
   tr.cat.first td { padding-top: 0; }
   .band { display: inline-block; background: #B8372E; color: #F1E6C8; font-size: 20px; letter-spacing: 4px; text-transform: uppercase;
           padding: 3px 14px 2px 12px; line-height: 24px; }
-  .band.g { background: #2F6B3F; } .band.y { background: #E0B33B; color: #17120F; } .band.n { background: #4A3E33; }
+  .band.g { background: #2F6B3F; } .band.w { background: #F3EFE4; color: #17261E; } .band.y { background: #E0B33B; color: #17120F; } .band.n { background: #4A3E33; }
   .cap { display: inline-block; width: 14px; height: 14px; border: 3px dotted #E0B33B; border-radius: 12px; margin-right: 8px; vertical-align: -2px; background: #B8372E; }
   tr.item td { padding: 5px 0 2px; vertical-align: baseline; font-size: 26px; line-height: 30px; letter-spacing: 1px; }
   tr.item td.nm { white-space: nowrap; }
@@ -337,6 +337,40 @@
   #snowcap .d2 { left: 118px; width: 18px; height: 7px; }
   #snowcap .d3 { left: 204px; width: 30px; height: 10px; }
 
+  #snowcap .d0 { left: 257px; top: 6px; width: 12px; height: 7px; }
+  /* the cap is melting: one drop at a time lets go and falls past the clock */
+  #xdrop { position: absolute; left: 1245px; top: 50px; width: 6px; height: 9px; background: #F3EFE4;
+           border-radius: 3px 3px 4px 4px; display: none; }
+
+  /* snow drifted along the bottom of the screen */
+  #snowbank { position: absolute; left: 4px; top: 688px; width: 1272px; height: 28px; overflow: hidden; }
+  #snowbank i { position: absolute; background: #F3EFE4; border-radius: 50%; }
+  #snowbank b { position: absolute; left: 0; bottom: 0; width: 1272px; height: 4px; background: #F3EFE4; }
+
+  /* countdown ornament, hung from the string of lights */
+  #xcount { position: absolute; left: 664px; top: 18px; width: 310px; height: 112px; }
+  #xcount .hang { position: absolute; left: 43px; top: 0; width: 2px; height: 20px; background: #3A5C47; }
+  #xcount .cap { position: absolute; left: 35px; top: 18px; width: 18px; height: 9px; background: #E0B33B; border-radius: 3px 3px 0 0; }
+  #xcount .orn { position: absolute; left: 4px; top: 26px; width: 74px; height: 74px; border: 3px solid #E0B33B;
+                 border-radius: 40px; background: #B3262E; text-align: center; }
+  #xnum { display: block; font-size: 44px; line-height: 74px; color: #F1E6C8; letter-spacing: 1px; }
+  #xcount .xl { position: absolute; left: 98px; top: 40px; white-space: nowrap; text-transform: uppercase; }
+  #xl1 { display: block; font-size: 15px; line-height: 18px; letter-spacing: 5px; color: #E0B33B; }
+  #xl2 { display: block; font-size: 32px; line-height: 36px; letter-spacing: 3px; color: #F1E6C8; }
+
+  /* advent calendar slide */
+  .adv-l { float: left; width: 500px; height: 420px; text-align: center; overflow: hidden; }
+  .adv-n { height: 236px; line-height: 236px; margin-top: 26px; font-size: 220px; color: #F1E6C8; text-shadow: 7px 7px 0 #B3262E; }
+  .adv-t { height: 44px; line-height: 44px; font-size: 34px; letter-spacing: 6px; color: #E0B33B; text-transform: uppercase; }
+  .adv-s { height: 26px; line-height: 26px; margin-top: 8px; font-family: "Courier New", Courier, monospace; font-weight: normal;
+           font-size: 15px; letter-spacing: 3px; color: #8FA89A; text-transform: uppercase; }
+  table.adv { float: right; border-collapse: separate; border-spacing: 8px; margin-top: 2px; }
+  table.adv td { width: 114px; height: 64px; padding: 0; text-align: center; vertical-align: middle; font-size: 32px;
+                 border: 2px solid #35523F; background: #17261E; color: #8FA89A; }
+  table.adv td.past { background: #235C3C; border-color: #235C3C; color: #0F1A15; }
+  table.adv td.today { background: #E0B33B; border-color: #F1E6C8; color: #0F1A15; }
+  table.adv td.xmas { background: #B3262E; border-color: #E0B33B; color: #F1E6C8; }
+
   /* a quiet snowfall behind everything */
   body.holiday #frame {
     background-image: -webkit-radial-gradient(40px 30px, circle, rgba(255,255,255,.30) 1.5px, rgba(0,0,0,0) 2.5px),
@@ -391,7 +425,11 @@
   <div id="xmas">
     <div id="lights"></div>
     <div id="garland"></div>
-    <div id="snowcap"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
+    <div id="snowcap"><i class="d0" id="xd0"></i><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
+    <div id="xdrop"></div>
+    <div id="snowbank"></div>
+    <div id="xcount"><div class="hang"></div><div class="cap"></div><div class="orn"><span id="xnum"></span></div>
+      <div class="xl"><span id="xl1"></span><span id="xl2"></span></div></div>
   </div>
   <div id="top">
     <div id="barname">Beren's Nine</div>
@@ -443,6 +481,7 @@ window.onerror = function (msg, url, line) {
   var FEAT_PARA_GAP = 12;       // its margin-bottom
   var FEAT_CHARS_PER_LINE = 62; // 578px column at 20px Georgia
   var MAX_CYCLE       = 60;     // longest full rotation, in slides
+  var TALLY_WIDTH     = 400;    // px the row of tick marks may take up in the footer
   var REFRESH_MINUTES = 1.5;    // how often the TV re-reads the data files
   var RELOAD_HOUR     = 4;      // daily reload, only after 24h of uptime
   var SAFE_AREA       = 1.0;    // lower (e.g. 0.95) only if the TV clips the frame edges
@@ -809,19 +848,85 @@ window.onerror = function (msg, url, line) {
     var today = new Date(y, d.getMonth(), d.getDate()).getTime();
     return Math.round((new Date(y, 11, 25).getTime() - today) / 86400000);
   }
+  // What the countdown says today. Christmas first, then the new year.
+  function holidayCount() {
+    var d = new Date(), dec = d.getMonth() === 11, n = daysToChristmas();
+    if (dec && n > 0) return { num: n, l1: n === 1 ? "day to" : "days to", l2: "Christmas", big: n === 1 ? "day to go" : "days to go" };
+    if (dec && n === 0) return { num: 25, l1: "Merry", l2: "Christmas", big: "Merry Christmas" };
+    if (dec) { var left = 32 - d.getDate(); return { num: left, l1: left === 1 ? "day to" : "days to", l2: String(d.getFullYear() + 1) }; }
+    return { num: String(d.getFullYear()).substring(2), l1: "Happy", l2: "New Year" };
+  }
+  function holidayTick() {
+    var c = holidayCount();
+    if ($("xnum")) { $("xnum").innerHTML = esc(c.num); $("xl1").innerHTML = esc(c.l1); $("xl2").innerHTML = esc(c.l2); }
+  }
+  // An advent calendar while there are doors left to open.
+  function adventScreen() {
+    var d = new Date();
+    if (!holidayOn() || d.getMonth() !== 11 || d.getDate() > 25) return [];
+    return [{ type: "advent", day: d.getDate() }];
+  }
+  function renderAdvent(sc) {
+    var c = holidayCount(), xmas = sc.day === 25;
+    var wd = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var h = head('Countdown to <span class="lg">Christmas</span>', stampAt(xmas ? "" : "g", xmas ? "It's here" : "Dec " + sc.day));
+    h += '<div class="body"><div class="adv-l"><div class="adv-n">' + esc(xmas ? 25 : c.num) + '</div>' +
+         '<div class="adv-t">' + esc(c.big || "") + '</div>' +
+         '<div class="adv-s">' + (xmas ? "From all of us at Beren's Nine" : esc(wd[new Date(new Date().getFullYear(), 11, 25).getDay()]) + ", December 25") + '</div></div>';
+    h += '<table class="adv">';
+    for (var r = 0; r < 5; r++) {
+      h += '<tr>';
+      for (var k = 1; k <= 5; k++) {
+        var n = r * 5 + k;
+        var cls = n === 25 ? "xmas" : (n < sc.day ? "past" : (n === sc.day ? "today" : ""));
+        h += '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + n + '</td>';
+      }
+      h += '</tr>';
+    }
+    return h + '</table></div>';
+  }
+  // Snow along the bottom edge: [left, width, height] of each drift.
+  function buildSnowbank() {
+    var el = $("snowbank");
+    if (!el || el.firstChild) return;
+    var m = [[-40, 170, 26], [70, 230, 16], [250, 280, 11], [470, 330, 9], [730, 300, 10],
+             [950, 230, 14], [1100, 200, 18], [1200, 140, 27]], h = "<b></b>";
+    for (var i = 0; i < m.length; i++) {
+      h += '<i style="left:' + m[i][0] + 'px;width:' + m[i][1] + 'px;height:' + (m[i][2] * 2) + 'px;top:' + (28 - m[i][2]) + 'px"></i>';
+    }
+    el.innerHTML = h;
+  }
+  // The melt: the drip at the corner of the clock's snow swells, lets go,
+  // falls, and a new one starts a few seconds later. One small box moving.
+  var dripStage = 0, dripY = 0, dripV = 0;
+  function dripStep() {
+    var d0 = $("xd0"), dr = $("xdrop"), wait = 900;
+    if (!holidayOn() || !d0 || !dr) { setTimeout(dripStep, 6000); return; }
+    if (dripStage < 4) { d0.style.height = (7 + dripStage * 2) + "px"; dripStage++; }
+    else if (dripStage === 4) {
+      d0.style.height = "7px"; dripY = 50; dripV = 3;
+      dr.style.top = dripY + "px"; dr.style.display = "block"; dripStage = 5; wait = 110;
+    } else {
+      dripV += 2.5; dripY += dripV;
+      if (dripY > 130) { dr.style.display = "none"; dripStage = 0; wait = 6000 + Math.floor(Math.random() * 5000); }
+      else { dr.style.top = Math.round(dripY) + "px"; wait = 110; }
+    }
+    setTimeout(dripStep, wait);
+  }
+  setTimeout(dripStep, 4000);
+
   function holidayNotices() {
     var n = daysToChristmas(), d = new Date(), list = [];
-    if (d.getMonth() === 11 && n > 1) list.push(n + " days to Christmas");
-    else if (n === 1) list.push("Christmas Eve. Last call is negotiable.");
+    if (n === 1) list.push("Christmas Eve. Last call is negotiable.");
     else if (n === 0) list.push("Merry Christmas from Beren's Nine");
     else if (d.getMonth() === 11 && d.getDate() === 31) list.push("New Year's Eve. Countdown at midnight.");
     else if (d.getMonth() === 0) list.push("Happy New Year from Beren's Nine");
-    else list.push("Happy holidays from Beren's Nine");
+    else list.push("Warm drinks at the bar. Ask nicely.");
     return list.concat([
       "Tip your bartender. 'Tis the season.",
       "Please don't lean on the tree",
-      "Ugly sweaters drink at the regular price",
-      "If you take the last one, you're on the fridge run. In the cold.",
+      "Ugly sweaters drink at regular price",
+      "Last beer? You're on the fridge run.",
       "Mistletoe is not house policy",
       "Leave cookies for the bartender"
     ]);
@@ -873,7 +978,7 @@ window.onerror = function (msg, url, line) {
     if (key === lastSkin) return;
     lastSkin = key;
     document.body.className = ph ? "game " + ph : (hol ? "holiday" : "");
-    if (hol) buildLights();
+    if (hol) { buildLights(); buildSnowbank(); holidayTick(); }
     tag.innerHTML = text;
   }
   function gameDateLine() {
@@ -1156,11 +1261,16 @@ window.onerror = function (msg, url, line) {
         return morning ? 0.6 : 1.2;                           // finals only
       case "upnext":  return morning ? 1.5 : (midday ? 3.5 : 2);
       case "harvard": return morning ? 2 : 1.5;
-      case "drinks":  return morning ? 1 : (evening || late ? 4 : 2.5);
+      case "drinks":
+        // a nearly empty spill-over page earns half the airtime of a full one
+        var rows = 0, c, r;
+        for (c = 0; c < sc.cols.length; c++) for (r = 0; r < sc.cols[c].length; r++) if (sc.cols[c][r].item) rows++;
+        return (morning ? 1 : (evening || late ? 4 : 2.5)) * (rows <= 3 ? 0.5 : 1);
       case "brief":   return morning ? 6 : 0;
       case "feature": return morning ? 2.5 : 0;   // each one is 1-2 slides already
       case "poll":    return morning ? 3.5 : 0.5;
       case "stand":   return morning ? 3 : 0.4;
+      case "advent":  return morning ? 2.5 : 1.8;
     }
     return 1;
   }
@@ -1188,7 +1298,8 @@ window.onerror = function (msg, url, line) {
     var all = drinkPages()
       .concat(sportsScreens())
       .concat(harvardScreens())
-      .concat(upNextScreen());
+      .concat(upNextScreen())
+      .concat(adventScreen());
     if (morning) {
       all = all.concat(briefScreens()).concat(featureScreens())
                .concat(pollScreens()).concat(standingScreens())
@@ -1244,7 +1355,8 @@ window.onerror = function (msg, url, line) {
     var c = cat.toLowerCase();
     if (c.indexOf("beer") >= 0 || c.indexOf("draft") >= 0 || c.indexOf("draught") >= 0) return "";
     if (c.indexOf("cocktail") >= 0 || c.indexOf("special") >= 0) return " y";
-    if (c.indexOf("wine") >= 0 || c.indexOf("winter") >= 0) return " g";
+    if (c.indexOf("winter") >= 0) return " w";
+    if (c.indexOf("wine") >= 0 || c.indexOf("fresh") >= 0) return " g";
     return " n";
   }
 
@@ -1434,12 +1546,16 @@ window.onerror = function (msg, url, line) {
     if (sc.type === "feature") return renderFeature(sc);
     if (sc.type === "poll") return renderPoll(sc);
     if (sc.type === "stand") return renderStandings(sc);
+    if (sc.type === "advent") return renderAdvent(sc);
     return renderIdle();
   }
 
+  // One tick per slide, centred. A long rotation squeezes the ticks together
+  // rather than spreading out under the notice and the sponsor line.
   function drawTally() {
-    var h = "";
-    for (var i = 0; i < screens.length; i++) h += '<span' + (i === idx ? ' class="on"' : '') + '></span>';
+    var h = "", n = screens.length, pitch = Math.min(9, TALLY_WIDTH / Math.max(1, n));
+    var gap = Math.max(0.5, (pitch - 3) / 2), st = n * 9 > TALLY_WIDTH ? ' style="margin:0 ' + gap.toFixed(2) + 'px"' : '';
+    for (var i = 0; i < n; i++) h += '<span' + (i === idx ? ' class="on"' : '') + st + '></span>';
     $("tally").innerHTML = h;
   }
 
@@ -1499,7 +1615,7 @@ window.onerror = function (msg, url, line) {
     var days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     var gline = gameDateLine();
     $("date").innerHTML = gline ? gline : days[d.getDay()] + " " + mons[d.getMonth()] + " " + d.getDate();
-    if (ticks % 30 === 0) applySkin();      // lets the edition switch itself on and off without a reload
+    if (ticks % 30 === 0) { applySkin(); if (holidayOn()) holidayTick(); }      // lets the edition switch itself on and off without a reload
     // Reload once a day, measured by uptime only. Never by comparing clocks:
     // if the TV's clock is unset or jumps, clock math can loop the reload.
     ticks++;

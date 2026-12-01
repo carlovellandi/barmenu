@@ -140,6 +140,14 @@ College scoreboards normally only show ranked teams. `FAVORITE_TEAMS` in
 marked with a star. UC Irvine men's basketball (ESPN team id `300`) is in there;
 add ids to that list for any others.
 
+## Standing stock (no sheet row needed)
+
+`HOUSE_PANTRY` in `scripts/update_data.py` lists things that are always around,
+with the days they are available: fresh-squeezed orange juice (every day),
+fresh-squeezed grapefruit juice (Saturday and Sunday) and milk. The juices print
+under a "Fresh Squeezed" band and all three count toward cocktails, so the
+Greyhound only appears on weekends. A sheet row with the same name wins.
+
 ## Holiday season (Dec 1 2026 to Jan 2 2027)
 
 A winter skin over the ordinary board: evergreen colours, a swag of twinkling
@@ -149,13 +157,18 @@ notices with a countdown to Christmas. Slides and rotation are unchanged.
 * **On:** Dec 1 until **Jan 2, 4:00 AM**, then the ordinary board returns on its
   own. To take it down early set `on: false` in the `HOLIDAY` block in
   `index.html`; to run it longer change `until` there.
+* **Countdown:** an ornament in the header counts the days to Christmas, then
+  the days to the new year. An advent calendar slide joins the rotation until
+  the 25th.
+* **Snow:** drifts along the bottom edge, and the cap on the clock "melts": a
+  drip swells, lets go and falls every ten seconds or so.
 * **Winter Warmers:** while the window is open the cocktail engine also offers
-  cold-weather drinks under their own menu band. They appear when the sheet has
-  what they need (use Category = Mixer for the non-drinks):
-  honey + lemons -> Hot Toddy, apple cider -> Spiked Cider, eggnog -> Spiked
-  Eggnog, hot chocolate mix -> Boozy Hot Chocolate, coffee + sugar -> Irish
-  Coffee, cranberry juice -> Poinsettia, and with ginger beer too, Yule Mule.
-  The window is `WINTER_WINDOW` in `scripts/update_data.py`.
+  warm drinks under their own menu band. `WINTER_PANTRY` in
+  `scripts/update_data.py` lists the seasonal things on the counter (espresso,
+  peppermint mocha pods, pumpkin spice pods) so they need not go in the sheet.
+  Add to the sheet (Category = Mixer) to unlock more: honey + lemons -> Hot
+  Toddy, apple cider -> Spiked Cider, eggnog -> Spiked Eggnog, hot chocolate
+  mix -> Boozy Hot Chocolate, cranberry juice -> Poinsettia.
 * Sheet rows with Category = Notice still show; they are mixed in with the
   holiday ones.
 
