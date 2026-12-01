@@ -347,6 +347,28 @@
   #snowbank i { position: absolute; background: #F3EFE4; border-radius: 50%; }
   #snowbank b { position: absolute; left: 0; bottom: 0; width: 1272px; height: 4px; background: #F3EFE4; }
 
+  /* falling snow: a few faint flakes, moved a few times a second */
+  #flakes i { position: absolute; width: 3px; height: 3px; background: #F3EFE4; border-radius: 2px; opacity: .45; }
+  #flakes i.s { width: 2px; height: 2px; opacity: .32; }
+  body.holiday.calm #flakes { display: none; }
+
+  /* the plow that clears the drift when it gets deep */
+  #plow { position: absolute; left: -120px; top: 691px; width: 104px; height: 25px; display: none; }
+  #plow i { position: absolute; }
+  #plow .bed   { left: 2px;  top: 5px;  width: 36px; height: 12px; background: #C96F1E; border-radius: 2px; }
+  #plow .salt  { left: 6px;  top: 1px;  width: 26px; height: 6px;  background: #F3EFE4; border-radius: 8px 10px 0 0; }
+  #plow .cab   { left: 40px; top: 1px;  width: 22px; height: 16px; background: #E8922E; border-radius: 3px 5px 0 0; }
+  #plow .win   { left: 48px; top: 4px;  width: 11px; height: 6px;  background: #BFE0F2; border-radius: 1px 3px 0 0; }
+  #plow .hood  { left: 62px; top: 8px;  width: 16px; height: 9px;  background: #E8922E; border-radius: 0 3px 0 0; }
+  #plow .lamp  { left: 47px; top: -3px; width: 6px;  height: 4px;  background: #7A4A10; border-radius: 2px 2px 0 0; }
+  #plow.on .lamp { background: #FFD24A; box-shadow: 0 0 7px 2px #FFC83A; }
+  #plow .w1, #plow .w2 { top: 14px; width: 10px; height: 10px; background: #15110E; border: 1px solid #5C5C5C; border-radius: 6px; }
+  #plow .w1 { left: 9px; } #plow .w2 { left: 60px; }
+  #plow .arm   { left: 78px; top: 15px; width: 8px;  height: 3px;  background: #5C5C5C; }
+  #plow .blade { left: 85px; top: 3px;  width: 7px;  height: 21px; background: #D6DBDF; border-left: 2px solid #8E969C;
+                 border-radius: 0 9px 3px 0; }
+  #plow .heap  { left: 91px; top: 9px;  width: 14px; height: 16px; background: #F3EFE4; border-radius: 9px 9px 0 0; }
+
   /* countdown ornament, hung from the string of lights */
   #xcount { position: absolute; left: 664px; top: 18px; width: 310px; height: 112px; }
   #xcount .hang { position: absolute; left: 43px; top: 0; width: 2px; height: 20px; background: #3A5C47; }
@@ -371,8 +393,8 @@
   table.adv td.today { background: #E0B33B; border-color: #F1E6C8; color: #0F1A15; }
   table.adv td.xmas { background: #B3262E; border-color: #E0B33B; color: #F1E6C8; }
 
-  /* a quiet snowfall behind everything */
-  body.holiday #frame {
+  /* still specks: only used if the falling snow has switched itself off */
+  body.holiday.calm #frame {
     background-image: -webkit-radial-gradient(40px 30px, circle, rgba(255,255,255,.30) 1.5px, rgba(0,0,0,0) 2.5px),
                       -webkit-radial-gradient(190px 110px, circle, rgba(255,255,255,.22) 2px, rgba(0,0,0,0) 3px),
                       -webkit-radial-gradient(300px 60px, circle, rgba(255,255,255,.26) 1.5px, rgba(0,0,0,0) 2.5px),
@@ -427,7 +449,9 @@
     <div id="garland"></div>
     <div id="snowcap"><i class="d0" id="xd0"></i><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
     <div id="xdrop"></div>
+    <div id="flakes"></div>
     <div id="snowbank"></div>
+    <div id="plow"><i class="salt"></i><i class="bed"></i><i class="cab"></i><i class="win"></i><i class="hood"></i><i class="lamp"></i><i class="arm"></i><i class="w1"></i><i class="w2"></i><i class="blade"></i><i class="heap"></i></div>
     <div id="xcount"><div class="hang"></div><div class="cap"></div><div class="orn"><span id="xnum"></span></div>
       <div class="xl"><span id="xl1"></span><span id="xl2"></span></div></div>
   </div>
@@ -885,17 +909,118 @@ window.onerror = function (msg, url, line) {
     }
     return h + '</table></div>';
   }
-  // Snow along the bottom edge: [left, width, height] of each drift.
+  // ---------------------------------------------------------------
+  //  Snow that falls, piles up, and gets plowed.
+  //
+  //  Built for a slow TV: a handful of 3px flakes nudged a few times a
+  //  second, drifts that grow every ten seconds, and one small truck.
+  //  If the browser can't keep the timer on time, the falling snow turns
+  //  itself off and a still version takes its place.
+  // ---------------------------------------------------------------
+  var SNOW = {
+    flakes: 16,            // how many are in the air at once
+    stepMs: 170,           // how often they move
+    growEveryMs: 10000,    // how often the drift gets a little deeper
+    fullAfterMin: 5,       // minutes from freshly plowed to "time to plow"
+    low: 0.18,             // drift depth after the plow, as a share of full
+    drifts: [[-40, 170, 26], [70, 230, 16], [250, 280, 11], [470, 330, 9], [730, 300, 10],
+             [950, 230, 14], [1100, 200, 18], [1200, 140, 27]]      // [left, width, full height]
+  };
+  var snowLevel = 0.55, snowCalm = false, flakeList = [], flakeTimer = null, flakeLast = 0, flakeLag = 0;
+  var plowX = null, plowBlink = 0;
+
+  function driftHeight(i, level) { return Math.max(3, Math.round(SNOW.drifts[i][2] * level)); }
+  function setDrift(i, level) {
+    var el = $("snowbank").childNodes[i + 1], h = driftHeight(i, level);   // +1: the base strip comes first
+    if (!el) return;
+    el.style.height = (h * 2) + "px";
+    el.style.top = (28 - h) + "px";
+  }
   function buildSnowbank() {
-    var el = $("snowbank");
+    var el = $("snowbank"), i;
     if (!el || el.firstChild) return;
-    var m = [[-40, 170, 26], [70, 230, 16], [250, 280, 11], [470, 330, 9], [730, 300, 10],
-             [950, 230, 14], [1100, 200, 18], [1200, 140, 27]], h = "<b></b>";
-    for (var i = 0; i < m.length; i++) {
-      h += '<i style="left:' + m[i][0] + 'px;width:' + m[i][1] + 'px;height:' + (m[i][2] * 2) + 'px;top:' + (28 - m[i][2]) + 'px"></i>';
+    var h = "<b></b>";
+    for (i = 0; i < SNOW.drifts.length; i++) h += '<i style="left:' + SNOW.drifts[i][0] + 'px;width:' + SNOW.drifts[i][1] + 'px"></i>';
+    el.innerHTML = h;
+    for (i = 0; i < SNOW.drifts.length; i++) setDrift(i, snowLevel);
+    buildFlakes();
+  }
+
+  function buildFlakes() {
+    var el = $("flakes"), h = "", i;
+    if (!el || el.firstChild) return;
+    flakeList = [];
+    for (i = 0; i < SNOW.flakes; i++) {
+      var f = { x: Math.random() * 1260 + 8, y: Math.random() * 700, v: 9 + Math.random() * 14, sway: Math.random() * 6.28 };
+      flakeList.push(f);
+      h += '<i' + (i % 3 === 0 ? ' class="s"' : '') + ' style="left:' + Math.round(f.x) + 'px;top:' + Math.round(f.y) + 'px"></i>';
     }
     el.innerHTML = h;
+    flakeLast = new Date().getTime();
+    if (!flakeTimer) flakeTimer = setInterval(flakeStep, SNOW.stepMs);
   }
+  function flakeStep() {
+    if (!holidayOn() || snowCalm) return;
+    var now = new Date().getTime(), dt = now - flakeLast, el = $("flakes"), i;
+    flakeLast = now;
+    // falling behind? count it, and give up on animation if it keeps happening
+    if (dt > SNOW.stepMs * 2.5) flakeLag += 2; else if (flakeLag > 0) flakeLag--;
+    if (flakeLag > 40) { calmSnow(); return; }
+    if (dt > 1000) dt = SNOW.stepMs;
+    for (i = 0; i < flakeList.length; i++) {
+      var f = flakeList[i];
+      f.y += f.v * dt / 1000;
+      f.sway += 0.12;
+      if (f.y > 704) { f.y = -4; f.x = Math.random() * 1260 + 8; }
+      var n = el.childNodes[i];
+      if (n) { n.style.top = Math.round(f.y) + "px"; n.style.left = Math.round(f.x + Math.sin(f.sway) * 5) + "px"; }
+    }
+  }
+  function calmSnow() {
+    snowCalm = true;
+    if (flakeTimer) { clearInterval(flakeTimer); flakeTimer = null; }
+    if (document.body.className.indexOf("holiday") >= 0 && document.body.className.indexOf("calm") < 0) document.body.className += " calm";
+  }
+
+  // The drift deepens a little at a time; when it is full, send the plow.
+  setInterval(function () {
+    if (!holidayOn() || !$("snowbank").firstChild || plowX !== null) return;
+    snowLevel += (1 - SNOW.low) * SNOW.growEveryMs / (SNOW.fullAfterMin * 60000);
+    if (snowLevel >= 1) { snowLevel = 1; startPlow(); }
+    for (var i = 0; i < SNOW.drifts.length; i++) setDrift(i, snowLevel);
+  }, SNOW.growEveryMs);
+
+  function startPlow() {
+    if (snowCalm) {              // no animation budget: just clear it quietly
+      snowLevel = SNOW.low;
+      for (var i = 0; i < SNOW.drifts.length; i++) setDrift(i, snowLevel);
+      return;
+    }
+    plowX = -110;
+    var p = $("plow");
+    p.style.left = plowX + "px"; p.style.display = "block";
+    plowStep();
+  }
+  function plowStep() {
+    var p = $("plow"), i;
+    plowX += 13;
+    p.style.left = plowX + "px";
+    plowBlink++;
+    p.className = (plowBlink % 6 < 3) ? "on" : "";
+    // everything behind the blade is cleared
+    for (i = 0; i < SNOW.drifts.length; i++) {
+      var mid = SNOW.drifts[i][0] + SNOW.drifts[i][1] / 2;
+      if (mid < plowX + 80) setDrift(i, SNOW.low);
+    }
+    if (plowX > 1290) {
+      p.style.display = "none"; plowX = null; snowLevel = SNOW.low;
+      for (i = 0; i < SNOW.drifts.length; i++) setDrift(i, snowLevel);
+      return;
+    }
+    setTimeout(plowStep, 100);
+  }
+  window.boardPlow = function () { if (plowX === null && holidayOn()) { snowLevel = 1; for (var i = 0; i < SNOW.drifts.length; i++) setDrift(i, 1); startPlow(); } };
+
   // The melt: the drip at the corner of the clock's snow swells, lets go,
   // falls, and a new one starts a few seconds later. One small box moving.
   var dripStage = 0, dripY = 0, dripV = 0;
@@ -977,7 +1102,7 @@ window.onerror = function (msg, url, line) {
     var key = ph + "|" + hol + "|" + text;
     if (key === lastSkin) return;
     lastSkin = key;
-    document.body.className = ph ? "game " + ph : (hol ? "holiday" : "");
+    document.body.className = ph ? "game " + ph : (hol ? "holiday" + (snowCalm ? " calm" : "") : "");
     if (hol) { buildLights(); buildSnowbank(); holidayTick(); }
     tag.innerHTML = text;
   }

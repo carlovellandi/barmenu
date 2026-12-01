@@ -160,8 +160,13 @@ notices with a countdown to Christmas. Slides and rotation are unchanged.
 * **Countdown:** an ornament in the header counts the days to Christmas, then
   the days to the new year. An advent calendar slide joins the rotation until
   the 25th.
-* **Snow:** drifts along the bottom edge, and the cap on the clock "melts": a
-  drip swells, lets go and falls every ten seconds or so.
+* **Snow:** a few faint flakes fall down the screen and the drift along the
+  bottom edge deepens over about five minutes. When it is full, a plow drives
+  across and clears it, and it starts again. The cap on the clock drips too.
+  Tuning lives in the `SNOW` block in `index.html` (flake count, speed, minutes
+  between plow runs). If the TV cannot keep the animation on time, the falling
+  snow switches itself off and a still version takes its place; the rest of the
+  board is unaffected.
 * **Winter Warmers:** while the window is open the cocktail engine also offers
   warm drinks under their own menu band. `WINTER_PANTRY` in
   `scripts/update_data.py` lists the seasonal things on the counter (espresso,
